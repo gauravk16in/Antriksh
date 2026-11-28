@@ -15,6 +15,24 @@ export default function TrackerShell() {
   const [intro, setIntro] = useState(true);
   useEffect(() => { const timer = window.setInterval(() => setTickerIndex(value => (value + 1) % tickerMessages.length), 5500); return () => window.clearInterval(timer); }, []);
   useEffect(() => { const onKey = event => { if (event.key === 'Escape') { setSelected(null); setSelectedCategory(null); setMenuOpen(false); setIntro(false); } }; window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey); }, []);
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (!menuOpen) return;
+
+     if (
+       !event.target.closest('.tracker-menu') &&
+       !event.target.closest('.round-nav')
+     ) {
+       setMenuOpen(false);
+     }
+   };
+
+   document.addEventListener('click', handleOutsideClick);
+
+   return () => {
+     document.removeEventListener('click', handleOutsideClick);
+   };
+  }, [menuOpen]);
   useEffect(() => { if (!soundOn) return; const AudioContextClass = window.AudioContext || window.webkitAudioContext; if (!AudioContextClass) return; const context = new AudioContextClass(); const oscillator = context.createOscillator(); const gain = context.createGain(); oscillator.type = 'sine'; oscillator.frequency.value = 84; gain.gain.value = 0.004; oscillator.connect(gain); gain.connect(context.destination); oscillator.start(); context.resume(); return () => { oscillator.stop(); context.close(); }; }, [soundOn]);
     useEffect(() => { setSoundEnabled(soundOn); if (soundOn) playSound('on'); }, [soundOn]);
   useEffect(() => { const kindFor = button => button.matches('.map-marker, .filter-chip, .panel-item') ? 'select' : button.matches('.panel-return, .tracker-panel-heading button') ? 'close' : button.matches('.round-nav, .help-tab') ? 'open' : 'click'; const onClick = event => { const button = event.target.closest('button'); if (!button || button.classList.contains('sound-toggle')) return; playSound(kindFor(button)); }; document.addEventListener('click', onClick); return () => document.removeEventListener('click', onClick); }, []);
