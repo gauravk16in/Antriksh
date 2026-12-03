@@ -37,3 +37,7 @@
 .panel-item:hover{background:#25658b}
 .panel-item strong{display:block;font-size:13px;margin-bottom:6px;text-transform:uppercase}
 .panel-item small{display:block;font-size:10px;line-height:1.5;color:#9fe1f3}
+
+.google-map-canvas{position:absolute;inset:0}.google-map-viewport .map-radar,.google-map-viewport .map-controls{z-index:2;pointer-events:auto}.google-map-viewport .map-radar{pointer-events:none}
+
+.tracker-menu a{display:block;padding:10px;background:#103a61;color:#d2f5ff;text-decoration:none}.tracker-menu a:hover{background:#25658b}
