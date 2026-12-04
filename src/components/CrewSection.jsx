@@ -29,6 +29,12 @@ const crewGroups = [
       { name: 'Vishal Wagmare', role: 'DMC Co-Head' },
     ],
   },
+  {
+    title: 'Technical',
+    members: [
+      { name: 'Shrish Rahul Hukkeri', role: 'Technical Head' }
+       ],
+  },
 ];
 
 export default function CrewSection() {
