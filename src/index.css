@@ -100,3 +100,32 @@
   margin: 0;
   line-height: 1.5;
 }
+
+/* Google Maps */
+.google-map-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.google-map-viewport .map-radar,
+.google-map-viewport .map-controls {
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.google-map-viewport .map-radar {
+  pointer-events: none;
+}
+
+/* Tracker menu */
+.tracker-menu a {
+  display: block;
+  padding: 10px;
+  background: #103a61;
+  color: #d2f5ff;
+  text-decoration: none;
+}
+
+.tracker-menu a:hover {
+  background: #25658b;
+}

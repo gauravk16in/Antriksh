@@ -3,8 +3,8 @@ const crewGroups = [
   {
     title: 'FACULTY COORDINATORS',
     members: [
-      { name: 'Faculty Coordinator 1', role: 'Faculty Coordinator', placeholder: true },
-      { name: 'Faculty Coordinator 2', role: 'Faculty Coordinator', placeholder: true },
+      { name: 'Dr Smitha M G', role: 'Faculty Coordinator' },
+      { name: 'Dr Sathish Kumar S', role: 'Faculty Coordinator'},
     ],
   },
   {
