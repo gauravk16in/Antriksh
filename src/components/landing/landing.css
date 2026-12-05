@@ -121,7 +121,7 @@
 }
 .landing-masthead > span {
   color: transparent;
-  -webkit-text-stroke: 2px rgb(242 249 255 / 60%);
+  -webkit-text-stroke: 1px rgb(242 249 255 / 46%);
   font-size: min(13.7vw, 270px);
   line-height: .95;
   letter-spacing: .01em;
