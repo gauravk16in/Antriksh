@@ -120,8 +120,9 @@
   place-items: center;
 }
 .landing-masthead > span {
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(242 249 255 / 46%);
+    color: rgb(255 255 255 / 9%);
+  -webkit-text-stroke: 2px rgb(255 255 255 / 88%);
+  filter: drop-shadow(0 0 16px rgb(110 185 255 / 45%));
   font-size: min(13.7vw, 270px);
   line-height: .95;
   letter-spacing: .01em;
@@ -156,7 +157,7 @@
 }
 .landing-feature-copy { opacity: var(--intro-opacity, 1); }
 .landing-feature h1 {
-  max-width: 13ch;
+  max-width: 17ch;
   margin: 9px 0 0;
   font-size: clamp(2rem, 3.25vw, 4.6rem);
   font-weight: 650;
@@ -246,3 +247,29 @@
   .landing-video { display: none; }
   .landing-cta { transition: none; }
 }
+/* logos in the header */
+.landing-brand { display: inline-flex; align-items: center; }
+.landing-club-logo { display: block; width: 58px; height: 58px; border-radius: 50%; }
+.landing-header-right { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px); }
+.landing-college-logo { display: block; height: 46px; width: auto; max-width: 160px; object-fit: contain; }
+.landing-feature h1 { text-shadow: 0 2px 20px rgb(0 0 0 / 60%); }
+@media (max-width: 760px) {
+  .landing-club-logo { width: 44px; height: 44px; }
+  .landing-college-logo { height: 34px; }
+}
+/* logos in the header */
+.landing-brand { display: inline-flex; align-items: center; gap: 14px; }
+.landing-college-logo { display: block; height: 64px; width: auto; object-fit: contain; }
+.landing-college-name { display: flex; align-items: center; gap: 8px; line-height: 1; text-transform: uppercase; text-shadow: 0 1px 10px rgb(0 0 0 / 55%); }
+.landing-college-name b { font-size: 2.1rem; font-weight: 800; letter-spacing: -.01em; }
+.landing-college-name span { font-size: .78rem; font-weight: 700; line-height: 1.12; }
+.landing-header-right { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); }
+.landing-club-logo { display: block; width: 74px; height: 74px; border-radius: 50%; }
+.landing-feature h1 { text-shadow: 0 2px 20px rgb(0 0 0 / 60%); }
+@media (max-width: 760px) {
+  .landing-college-logo { height: 46px; }
+  .landing-college-name b { font-size: 1.4rem; }
+  .landing-college-name span { font-size: .55rem; }
+  .landing-club-logo { width: 48px; height: 48px; }
+}
+@media (max-width: 480px) { .landing-college-name span { display: none; } }

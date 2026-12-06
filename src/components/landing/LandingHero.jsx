@@ -31,17 +31,9 @@ export default function LandingHero() {
         <LandingHeader />
         <div className="landing-masthead" aria-hidden="true">
           <span>{landing.name}</span>
-          <div className="landing-identity">
-            <svg className="landing-identity-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M10.59 3.01a9 9 0 1 0 8.51 12.91 7.8 7.8 0 0 1-8.51-12.91Z" fill="currentColor" />
-              <circle cx="19.6" cy="5.3" r="1.65" fill="#3177b1" />
-            </svg>
-            {landing.clubLabel}
-          </div>
         </div>
         <div className="landing-feature">
           <div className="landing-feature-copy">
-            <p className="landing-kicker">{landing.institute}</p>
             <h1>{landing.headline}</h1>
           </div>
           <a className="landing-cta" href="#events">

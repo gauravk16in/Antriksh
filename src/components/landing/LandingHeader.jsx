@@ -11,20 +11,34 @@ export default function LandingHeader({ activePage }) {
 
   return (
     <header className="landing-header">
-      <a className="landing-brand" href="/" aria-label="Antariksh home">{landing.name}</a>
-      <nav className="landing-nav" aria-label="Main navigation">
-        {landing.navigation.map(item => item.href ? (
-          <a key={item.id} className={`landing-nav-${item.id}`} href={item.href} aria-current={activePage === item.id ? 'page' : undefined}>
-            {item.label}
-          </a>
-        ) : item.description ? (
-          <button key={item.id} className={`landing-nav-${item.id}`} type="button" aria-haspopup="dialog" onClick={() => setPanel(item)}>
-            {item.label}
-          </button>
-        ) : (
-          <button key={item.id} className={`landing-nav-${item.id}`} type="button" disabled>{item.label}</button>
-        ))}
-      </nav>
+      <a className="landing-brand" href="/" aria-label="RNS Institute of Technology, Antariksh home">
+        <img
+          className="landing-college-logo"
+          src={landing.collegeLogo}
+          alt=""
+          onError={event => { event.currentTarget.style.display = 'none'; }}
+        />
+        <span className="landing-college-name">
+          <b>RNS</b>
+          <span>Institute of<br />Technology</span>
+        </span>
+      </a>
+      <div className="landing-header-right">
+        <img className="landing-club-logo" src={landing.clubLogo} alt="Antariksh, the space club" />
+        <nav className="landing-nav" aria-label="Main navigation">
+          {landing.navigation.map(item => item.href ? (
+            <a key={item.id} className={`landing-nav-${item.id}`} href={item.href} aria-current={activePage === item.id ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ) : item.description ? (
+            <button key={item.id} className={`landing-nav-${item.id}`} type="button" aria-haspopup="dialog" onClick={() => setPanel(item)}>
+              {item.label}
+            </button>
+          ) : (
+            <button key={item.id} className={`landing-nav-${item.id}`} type="button" disabled>{item.label}</button>
+          ))}
+        </nav>
+      </div>
       <dialog className="landing-nav-dialog" aria-labelledby="landing-panel-title" ref={dialogRef} onClose={() => setPanel(null)}>
         <form method="dialog">
           <button type="submit" aria-label="Close" autoFocus>×</button>

@@ -17,8 +17,10 @@ export const tickerMessages = ['EXPLORE THE ANTRIKSH MAP', 'SELECT A MARKER TO L
 export const landing = {
   name: 'ANTARIKSH',
   clubLabel: 'The Space Club',
+    clubLogo: '/assets/club-logo.png',
+  collegeLogo: '/assets/college-logo.png',
   institute: 'RNS Institute of Technology',
-  headline: 'A space club for curious minds.',
+  headline: 'Astronomy and Space Science Club.',
   navigation: [
     { id: 'about', label: 'About', href: '/about' },
     { id: 'team', label: 'Team', href: null, description: null },
