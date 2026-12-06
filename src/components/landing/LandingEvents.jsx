@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { events } from '../../data/db.js';
 import EventSlide from './EventSlide.jsx';
 import useEventScroll from './useEventScroll.js';
@@ -9,6 +9,15 @@ export default function LandingEvents() {
   const stageRef = useRef(null);
   const viewportRef = useRef(null);
   const { activeIndex, goToEvent } = useEventScroll(sectionRef, stageRef, viewportRef, events.length);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    const observer = new IntersectionObserver(([entry]) => {
+      stage.toggleAttribute('data-visible', entry.isIntersecting);
+    });
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section

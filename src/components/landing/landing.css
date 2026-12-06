@@ -135,11 +135,14 @@
   align-items: end;
   gap: 24px;
   padding: 0 var(--landing-spacing) clamp(70px, 9vh, 110px);
+  opacity: var(--intro-opacity, 1);
 }
+
+.landing-hero[data-intro-complete] .landing-feature { visibility: hidden; }
+
 .landing-feature h1 {
   max-width: 13ch;
   margin: 0;
-  opacity: var(--intro-opacity, 1);
   font-size: clamp(2rem, 3.25vw, 4.6rem);
   font-weight: 650;
   line-height: 1.02;
@@ -198,6 +201,7 @@
   opacity: var(--footage-opacity, 0);
 }
 @media (max-width: 760px) {
+  .landing-flight { height: 200svh; }
   .landing-opening { object-position: 47% center; }
   .landing-masthead { top: 20%; }
   .landing-feature { grid-template-columns: 1fr; gap: 18px; }

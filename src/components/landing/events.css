@@ -67,21 +67,44 @@
 
 .event-planet {
   position: absolute;
+  isolation: isolate;
   top: 47%;
   left: 50%;
   width: max(112%, 920px);
   aspect-ratio: 1;
-  transform: translateX(-50%) rotate(calc(var(--event-position, 0) * 8deg));
+  transform: translateX(-50%);
   background-color: var(--event-planet-tint);
-  background-image:
-    linear-gradient(rgb(4 10 19 / 7%), rgb(4 10 19 / 64%) 24%, rgb(4 10 19 / 86%) 54%),
-    var(--event-planet-art);
-  background-blend-mode: normal, luminosity;
-  background-size: 100% 100%;
   mask: var(--event-planet-art) center / 100% 100% no-repeat;
 }
 
+.event-planet::before,
+.event-planet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.event-planet::before {
+  inset: -3%;
+  background: var(--event-planet-art) center / 100% 100% no-repeat;
+  mix-blend-mode: luminosity;
+}
+
+.event-planet::after {
+  background: linear-gradient(rgb(4 10 19 / 7%), rgb(4 10 19 / 64%) 24%, rgb(4 10 19 / 86%) 54%);
+}
+
 .event-showcase:not([data-scroll]) .event-planet { top: 57%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .event-planet::before { animation: event-planet-rotation 180s linear infinite paused; }
+  .event-stage[data-visible] .event-planet::before { animation-play-state: running; }
+  .event-stage:has(.event-dialog[open]) .event-planet::before { animation-play-state: paused; }
+}
+
+@keyframes event-planet-rotation {
+  to { transform: rotate(1turn); }
+}
 
 .event-stage-header {
   grid-area: header;
@@ -107,6 +130,9 @@
 .event-viewport {
   grid-area: slides;
   display: flex;
+}
+
+.event-showcase[data-scroll="true"] .event-viewport {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -235,8 +261,4 @@
 @media (max-width: 719px) {
   .event-stage-header { justify-content: center; }
   .event-planet { width: max(153%, 620px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .event-planet { transform: translateX(-50%); }
 }
