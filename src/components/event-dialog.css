@@ -108,41 +108,7 @@
 
 .event-dialog-close:hover { color: var(--event-accent); }
 
-.event-dialog :is(button, input, select, summary):focus-visible {
+.event-dialog :is(button, input, select, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--event-accent);
   outline-offset: 2px;
 }
-
-.event-guide { width: min(700px, calc(100% - 24px)); }
-
-.event-guide-content { padding: 6px var(--event-dialog-inset) 14px; }
-
-.event-guide-section + .event-guide-section { border-top: 1px solid var(--event-line); }
-
-.event-guide-section summary {
-  padding: 15px 0;
-  color: var(--landing-white);
-  cursor: pointer;
-  font-weight: 700;
-  line-height: 1.45;
-}
-
-.event-guide-section summary::marker { color: var(--event-accent); }
-
-.event-guide-body {
-  padding-bottom: 14px;
-  color: var(--event-muted);
-  font-size: .925rem;
-  line-height: 1.65;
-}
-
-.event-guide-body p { margin: 0; }
-
-.event-guide-body ul {
-  display: grid;
-  gap: 12px;
-  margin: 14px 0 0;
-  padding-inline-start: 20px;
-}
-
-.event-guide-body li strong { display: block; color: var(--landing-white); }

@@ -19,7 +19,7 @@ export default function EventSlide({ event, active }) {
             <div><dt>Venue</dt><dd>{event.location || 'To be announced'}</dd></div>
             {event.teamSize && <div><dt>Team size</dt><dd>{event.teamSize}</dd></div>}
           </dl>
-          {event.details && <EventDetails event={event} />}
+          {event.briefing && <EventDetails event={event} />}
           {registration?.method === 'individual' && <EventRegistration event={event} />}
           {teamRegistration && (registration.url ? (
             <a className="event-action" href={registration.url}>Register your team <span aria-hidden="true">↗</span></a>
