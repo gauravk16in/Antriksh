@@ -1,6 +1,6 @@
-# Antriksh Tracker
+# Antariksh Tracker
 
-A React and JavaScript prototype for the Antriksh club activity map. The tracker frame, filters, markers, details panel, intro, and ticker are separate components.
+A React and JavaScript prototype for the Antariksh club activity map. The tracker frame, filters, markers, details panel, intro, and ticker are separate components.
 
 ## Run
 
