@@ -56,7 +56,7 @@ export const landing = {
   headline: 'A space club for curious minds.',
   navigation: [
     { id: 'about', label: 'About', href: '/about' },
-    { id: 'team', label: 'Team', href: '#' },
+    { id: 'team', label: 'Team', href: '/team' },
     { id: 'join', label: 'Join', href: '#' },
   ],
   film: {
@@ -79,4 +79,19 @@ export const about = {
       { id: 'student-leaders', text: 'Our student leaders, Venkatnaga Shreyas P. H (Founder & President) and Yuktha K Rajamanya (Vice-President), introduced the vision behind ANTARIKSH.' },
     ],
   },
+};
+
+export const team = {
+  title: 'Meet the team',
+  image: '/assets/team-lunar.webp',
+  members: [
+    { name: 'Venkatnaga Shreyas P H', role: 'Founder and President' },
+    { name: 'Yuktha K Rajamanya', role: 'Vice President' },
+    { name: 'Yuktha D', role: 'Core Committee' },
+    { name: 'Vandana R', role: 'Core Committee' },
+    { name: 'Ritvik K Murthy', role: 'Logistics and Operations Lead' },
+    { name: 'Ranjitha N', role: 'DMC Co-Head' },
+    { name: 'Vishal Wagmare', role: 'DMC Co-Head' },
+    { name: 'Gaurav', role: 'Technical' },
+  ],
 };

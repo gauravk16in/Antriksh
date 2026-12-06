@@ -1,5 +1,5 @@
 :root {
-  --site-font: "Helvetica Neue", Arial, sans-serif;
+  --site-font: "Helvetica Neue", system-ui, sans-serif;
   --site-deep-blue: #091a3a;
   --site-focus: #b9eaff;
   --site-error: #ffaaa5;
