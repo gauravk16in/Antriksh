@@ -22,7 +22,7 @@ export default function AboutPage() {
           </section>
         </div>
         <div className="about-art" aria-hidden="true">
-          <img src={about.image} alt="" fetchPriority="high" />
+          <img src={about.image} alt="" fetchpriority="high" />
         </div>
       </main>
     </div>

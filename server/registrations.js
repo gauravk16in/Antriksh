@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import { markers } from '../src/data/db.js';
+import { events } from '../src/data/db.js';
 import { registrationFields, registrationYears } from '../src/data/registration.js';
 
 const defaultPath = fileURLToPath(new URL('../.registrations/events.sqlite', import.meta.url));
@@ -47,8 +47,11 @@ export function createRegistrationApi() {
   });
 
   api.post('/:eventId/registrations', express.json({ limit: '4kb' }), (req, res) => {
-    const event = markers.find(marker => marker.id === req.params.eventId && marker.category === 'events');
+    const event = events.find(({ id }) => id === req.params.eventId);
     if (!event) return res.status(404).json({ message: 'This event is unavailable.' });
+    if (event.registration?.method !== 'individual') {
+      return res.status(409).json({ message: 'Individual registration is unavailable for this event.' });
+    }
     if (!req.is('application/json')) return res.status(415).json({ message: 'Please submit the registration form.' });
 
     const values = {};

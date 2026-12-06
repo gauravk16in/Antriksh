@@ -1,12 +1,16 @@
 import LandingHero from './LandingHero.jsx';
 import LandingEvents from './LandingEvents.jsx';
+import LandingHeader from './LandingHeader.jsx';
 import './landing.css';
 
-export default function LandingPage() {
+export default function LandingPage({ eventsOnly = false }) {
   return (
-    <main>
-      <LandingHero />
-      <LandingEvents />
-    </main>
+    <>
+      {eventsOnly && <div className="events-page-header"><LandingHeader /></div>}
+      <main>
+        {!eventsOnly && <LandingHero />}
+        <LandingEvents />
+      </main>
+    </>
   );
 }

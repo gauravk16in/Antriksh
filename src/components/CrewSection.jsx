@@ -1,3 +1,4 @@
+import './crew-section.css';
 
 const crewGroups = [
   {
