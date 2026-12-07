@@ -8,7 +8,7 @@ export default function ClubPageLayout({ activePage, title, image, children }) {
   }, [title]);
 
   return (
-    <div className="club-page" data-page={activePage}>
+    <div className={`club-page ${activePage}-page`} data-page={activePage}>
       <LandingHeader activePage={activePage} />
       <main className="club-page-layout">
         <div className="club-page-copy">

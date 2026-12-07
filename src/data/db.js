@@ -68,7 +68,7 @@ export const landing = {
 
 export const about = {
   title: 'About Antariksh',
-  image: '/assets/about-earth.jpg',
+  image: '/assets/about-logo.jpg',
   inauguration: {
     title: 'Our inauguration',
     date: '2026-11-05',
