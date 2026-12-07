@@ -93,6 +93,6 @@ export const team = {
     { name: 'Ritvik K Murthy', role: 'Logistics and Operations Lead' },
     { name: 'Ranjitha N', role: 'DMC Co-Head' },
     { name: 'Vishal Wagmare', role: 'DMC Co-Head' },
-    { name: 'Gaurav', role: 'Technical' },
+    { name: 'Shrish Rahul Hukkeri', role: 'Technical Head' },
   ],
 };
