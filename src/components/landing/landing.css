@@ -273,3 +273,146 @@
   .landing-club-logo { width: 48px; height: 48px; }
 }
 @media (max-width: 480px) { .landing-college-name span { display: none; } }
+/* events teaser after the scroll video */
+.landing-events { display: grid; place-items: center; padding: 90px clamp(20px, 4.5vw, 80px); color: #eef2fb; font-family: "Helvetica Neue", Arial, sans-serif; }
+.landing-events-inner { width: min(900px, 100%); text-align: center; }
+.landing-events h2 { margin: 10px 0 26px; font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.02em; text-transform: uppercase; }
+.landing-events-card { padding: clamp(22px, 4vw, 40px); border: 1px solid rgb(139 92 255 / 55%); border-radius: 18px; background: rgb(7 11 18 / 55%); box-shadow: 0 0 70px rgb(139 92 255 / 20%); }
+.landing-events-card h3 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.2rem); text-transform: uppercase; }
+.landing-events-card p { margin: 0 0 18px; color: #aab6cf; }
+.landing-events-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 26px; padding: 0; list-style: none; }
+.landing-events-chips li { padding: 6px 14px; border: 1px solid rgb(34 211 238 / 60%); border-radius: 99px; color: #22d3ee; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.landing-events-btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: "Space Grotesk", "Helvetica Neue", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #d96b27 0%, #a84210 100%);
+  box-shadow: 0 4px 18px rgb(217 107 39 / 28%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.landing-events-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgb(217 107 39 / 45%);
+}
+.landing-events a:focus-visible { outline: 2px solid #b9eaff; outline-offset: 4px; }
+/* centered club logo */
+.landing-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.landing-brand { justify-self: start; }
+.landing-club { justify-self: center; display: block; }
+.landing-club-logo { width: 92px; height: 92px; }
+.landing-header .landing-nav { justify-self: end; }
+@media (max-width: 760px) { .landing-club-logo { width: 62px; height: 62px; } }
+@media (max-width: 600px) { .landing-college-name { display: none; } }
+/* logos in the top middle */
+.landing-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.landing-lockup { display: flex; align-items: center; justify-self: center; gap: clamp(14px, 1.8vw, 26px); }
+.landing-brand { justify-self: auto; gap: 14px; }
+.landing-college-logo { height: 78px; }
+.landing-college-name b { font-size: 2.6rem; }
+.landing-college-name span { font-size: .92rem; }
+.landing-club { display: block; padding-left: clamp(14px, 1.8vw, 26px); border-left: 1px solid rgb(255 255 255 / 35%); }
+.landing-club-logo { width: 100px; height: 100px; }
+.landing-header .landing-nav { justify-self: end; }
+
+/* big ANTARIKSH text in the vertical middle of the screen */
+.landing-masthead { top: 0; height: 100%; align-content: center; }
+
+@media (max-width: 1000px) {
+  .landing-college-logo { height: 56px; }
+  .landing-college-name b { font-size: 1.8rem; }
+  .landing-college-name span { font-size: .68rem; }
+  .landing-club-logo { width: 70px; height: 70px; }
+}
+@media (max-width: 760px) {
+  .landing-header { grid-template-columns: 1fr; justify-items: center; gap: 4px; }
+  .landing-header > span[aria-hidden] { display: none; }
+  .landing-header .landing-nav { justify-self: center; }
+  .landing-college-logo { height: 44px; }
+  .landing-club-logo { width: 54px; height: 54px; }
+}
+@media (max-width: 480px) { .landing-college-name span { display: none; } }
+
+
+
+/* ===== FINAL HEADER LOGO FIX ===== */
+
+/* Keep both logos and their text aligned */
+.landing-lockup {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: 22px;
+}
+
+/* RNS college logo */
+.landing-college-logo {
+  display: block;
+  width: 100px;
+  height: 100px;
+  max-width: none;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* RNS text */
+.landing-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ANTARIKSH logo */
+.landing-club-logo {
+  display: block;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* REMOVE vertical divider */
+.landing-club {
+  display: block;
+  padding-left: 0;
+  border-left: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1000px) {
+  .landing-college-logo,
+  .landing-club-logo {
+    width: 76px;
+    height: 76px;
+  }
+}
+
+@media (max-width: 760px) {
+  .landing-college-logo,
+  .landing-club-logo {
+    width: 58px;
+    height: 58px;
+  }
+
+  .landing-lockup {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-college-logo,
+  .landing-club-logo {
+    width: 48px;
+    height: 48px;
+  }
+}

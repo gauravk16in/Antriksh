@@ -44,10 +44,27 @@
 .xp-facts dt { color: var(--muted); }
 .xp-facts dd { margin: 0; font-weight: 700; text-align: right; }
 .xp-btn {
-  display: inline-block; padding: 14px 28px; border-radius: 12px; color: #071018; font-size: .84rem; font-weight: 800; letter-spacing: .06em;
-  text-decoration: none; text-transform: uppercase; background: linear-gradient(90deg, var(--violet), var(--cyan)); transition: filter .2s;
+  display: inline-block;
+  padding: 13px 28px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: "Space Grotesk", "Helvetica Neue", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #d96b27 0%, #a84210 100%);
+  box-shadow: 0 4px 18px rgb(217 107 39 / 28%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
-.xp-btn:hover { filter: brightness(1.15); }
+
+.xp-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgb(217 107 39 / 45%);
+}
 .xp-steps { counter-reset: s; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; align-content: center; }
 .xp-steps li { counter-increment: s; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 12px; background: rgb(255 255 255 / 4%); }
 .xp-steps li::before { content: counter(s); display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; color: #071018; font-weight: 800; background: linear-gradient(135deg, var(--violet), var(--cyan)); }
@@ -74,3 +91,24 @@
   .xp-club { width: 42px; height: 42px; }
 }
 @media (max-width: 520px) { .xp-nav a { font-size: .78rem; } .xp-brand b { font-size: 1.3rem; } }
+/* page keeps its own background, and the moving asteroids never spill outside it */
+.xp { clip-path: inset(0); }
+
+/* when it follows the scroll video, fade in from the video's closing blue */
+.xp--embedded {
+  background:
+    linear-gradient(180deg, #091a3a 0, rgb(9 26 58 / 0%) 380px),
+    radial-gradient(60% 40% at 12% 0%, rgb(139 92 255 / 28%), transparent),
+    radial-gradient(50% 40% at 92% 8%, rgb(34 211 238 / 18%), transparent),
+    #070b12;
+}
+
+/* hackathon details */
+.xp-hack h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+.xp-steps li::before { content: '✦'; width: auto; height: auto; flex: none; background: none; color: var(--cyan); font-size: 1.1rem; }
+.xp-extra { grid-column: 1 / -1; display: grid; gap: 22px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / 12%); }
+.xp-extra h4 { margin: 0 0 10px; color: var(--cyan); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+.xp-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.xp-chips li { padding: 6px 14px; border: 1px solid rgb(139 92 255 / 60%); border-radius: 99px; font-size: .8rem; font-weight: 600; }
+.xp-how { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--muted); }
+.xp-motto { margin: 0; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; background: linear-gradient(90deg, var(--violet), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
