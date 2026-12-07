@@ -53,7 +53,7 @@ export const landing = {
   institute: 'RNS Institute of Technology',
   clubLogo: '/assets/antariksh-logo.webp',
   instituteLogo: '/assets/rnsit-logo.webp',
-  headline: 'A space club for curious minds.',
+  headline: 'Astronomy and Space Science Club',
   navigation: [
     { id: 'about', label: 'About', href: '/about' },
     { id: 'team', label: 'Team', href: '/team' },
