@@ -1,5 +1,31 @@
-.about-inauguration { max-width: 56ch; }
-.about-inauguration time { color: var(--club-page-muted); font-size: clamp(.7rem, 1.1vw, .92rem); }
+.about-description,
+.about-inauguration {
+  max-width: 56ch;
+}
+
+.about-description {
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+
+.about-description p,
+.about-inauguration p {
+  margin: 0 0 1em;
+  color: #e0e7ee;
+  font-size: clamp(1rem, 1.4vw, 1.35rem);
+  line-height: 1.57;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.about-description p:last-child,
+.about-inauguration p:last-child {
+  margin-bottom: 0;
+}
+
+.about-inauguration time {
+  color: var(--club-page-muted);
+  font-size: clamp(.7rem, 1.1vw, .92rem);
+}
 
 .about-inauguration h2 {
   margin: 9px 0 clamp(18px, 2vw, 28px);
@@ -8,16 +34,9 @@
   letter-spacing: -.035em;
 }
 
-.about-inauguration p {
-  margin: 0 0 1em;
-  color: #e0e7ee;
-  font-size: clamp(1rem, 1.4vw, 1.35rem);
-  line-height: 1.57;
-  text-wrap: pretty;
-}
-
-.about-inauguration p:last-child { margin-bottom: 0; }
-
 @media (max-width: 760px) {
-  .about-inauguration p { max-width: 57ch; }
+  .about-description,
+  .about-inauguration {
+    max-width: 100%;
+  }
 }

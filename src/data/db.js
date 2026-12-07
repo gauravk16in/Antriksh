@@ -69,6 +69,7 @@ export const landing = {
 export const about = {
   title: 'About Antariksh',
   image: '/assets/about-earth.jpg',
+  description: 'ANTARIKSH is the Astronomy and Space Science Club of RNSIT, dedicated to exploring the wonders of the universe and nurturing scientific curiosity among students. Through telescope observations, stargazing sessions, workshops, exhibitions, and hands-on projects in rocket science and satellite technology, the club provides a platform for students to learn, innovate, and discover the fascinating world of space science.',
   inauguration: {
     title: 'Our inauguration',
     date: '2026-11-05',
