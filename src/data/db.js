@@ -1,28 +1,63 @@
-// Placeholder presentation data. Replace this collection with events fetched from the API later.
-export const categories = [
-  { id: 'events', label: 'Events', symbol: '✦', color: 'blue', blurb: 'Talks, stargazing nights and hackathons by Antriksh.' },
-  { id: 'projects', label: 'Projects', symbol: '✣', color: 'green', blurb: 'Explore what our club is building.' },
-  { id: 'crew', label: 'Crew', symbol: '✧', color: 'red', blurb: 'Meet the people behind Antriksh.' },
-  { id: 'gallery', label: 'Gallery', symbol: '▣', color: 'yellow', blurb: 'Photos and moments from our club events.' },
+export const events = [
+  {
+    id: 'antariksh-technical-hackathon',
+    title: 'Antariksh Technical Hackathon',
+    theme: 'Software in Space & Astronomy',
+    description: 'An open innovation hackathon for students from every engineering branch.',
+    date: null,
+    location: null,
+    teamSize: '2–4 students',
+    registration: { method: 'google-form', url: null },
+    briefing: [
+      {
+        id: 'overview',
+        label: 'Overview',
+        heading: 'The challenge',
+        message: 'Pick a space or astronomy problem. Build a working prototype.',
+        factsHeading: 'Team & entry',
+        facts: [
+          { label: 'Eligibility', value: 'All engineering branches' },
+          { label: 'Registration', value: 'One Google Form per team' },
+        ],
+      },
+      {
+        id: 'registration',
+        label: 'Registration',
+        heading: 'Submit your idea',
+        message: 'Submit one Google Form per team. Include an abstract that explains your problem, solution, and approach.',
+        factsHeading: 'What to prepare',
+        facts: [
+          { label: 'Team lead', value: 'Team name, leader details, and contact information' },
+          { label: 'Members', value: 'Names, USNs, departments, and years of study' },
+          { label: 'Proposal', value: 'Project title, problem, abstract, and tools' },
+        ],
+      },
+      {
+        id: 'deliverables',
+        label: 'Deliverables',
+        heading: 'Show what you built',
+        message: 'Prepare a working prototype, simulation, or demo. Submit the final pitch deck before the hackathon ends.',
+        factsHeading: 'Pitch deck',
+        facts: [
+          { label: 'Problem', value: 'Challenge, proposed solution, and objectives' },
+          { label: 'Build', value: 'Architecture, tools, and work completed' },
+          { label: 'Demo', value: 'Prototype, what makes it distinct, and next steps' },
+        ],
+      },
+    ],
+  },
 ];
-export const markers = [
-  { id: 'moonwatch', category: 'events', x: 53, y: 32, coordinates: { lat: 12.902, lng: 77.518 }, title: 'Moonwatch', location: 'RNSIT campus', description: 'A night of lunar observing.', status: 'Planned session', date: 'Date to be announced' },
-  { id: 'sky-talk', category: 'events', x: 29, y: 66, coordinates: { lat: 12.908, lng: 77.508 }, title: 'Sky Talk', location: 'RNSIT campus', description: 'A conversation about the sky above us.', status: 'Details soon', date: 'Date to be announced' },
-  { id: 'space-builds', category: 'projects', x: 63, y: 57, coordinates: { lat: 12.895, lng: 77.527 }, title: 'Space Builds', location: 'RNSIT campus', description: 'Explore what our club is building.', status: 'In progress', date: 'Updates coming soon' },
-  { id: 'meet-crew', category: 'crew', x: 39, y: 48, coordinates: { lat: 12.898, lng: 77.51 }, title: 'Meet the Crew', location: 'RNSIT campus', description: 'Meet the people behind Antriksh.', status: 'Club crew', date: 'Profiles coming soon' },
-  { id: 'gallery-wall', category: 'gallery', x: 66, y: 36, coordinates: { lat: 12.912, lng: 77.53 }, title: 'Club Gallery', location: 'RNSIT campus', description: 'Photos and moments from our club events.', status: 'Photos soon', date: 'Updated after every event' },
-];
-export const tickerMessages = ['EXPLORE THE ANTRIKSH MAP', 'SELECT A MARKER TO LEARN MORE', 'STUDENTS ✦ SPACE ✦ BIGGER TOMORROWS'];
 
 export const landing = {
   name: 'ANTARIKSH',
-  clubLabel: 'The Space Club',
   institute: 'RNS Institute of Technology',
+  clubLogo: '/assets/antariksh-logo.webp',
+  instituteLogo: '/assets/rnsit-logo.webp',
   headline: 'A space club for curious minds.',
   navigation: [
     { id: 'about', label: 'About', href: '/about' },
-    { id: 'team', label: 'Team', href: null, description: null },
-    { id: 'join', label: 'Join', description: 'Recruitment is open. The application link will be shared here.', href: null },
+    { id: 'team', label: 'Team', href: '/team' },
+    { id: 'join', label: 'Join', href: '#' },
   ],
   film: {
     poster: '/assets/landing-earth.jpg',
@@ -44,4 +79,19 @@ export const about = {
       { id: 'student-leaders', text: 'Our student leaders, Venkatnaga Shreyas P. H (Founder & President) and Yuktha K Rajamanya (Vice-President), introduced the vision behind ANTARIKSH.' },
     ],
   },
+};
+
+export const team = {
+  title: 'Meet the team',
+  image: '/assets/team-lunar.webp',
+  members: [
+    { name: 'Venkatnaga Shreyas P H', role: 'Founder and President' },
+    { name: 'Yuktha K Rajamanya', role: 'Vice President' },
+    { name: 'Yuktha D', role: 'Core Committee' },
+    { name: 'Vandana R', role: 'Core Committee' },
+    { name: 'Ritvik K Murthy', role: 'Logistics and Operations Lead' },
+    { name: 'Ranjitha N', role: 'DMC Co-Head' },
+    { name: 'Vishal Wagmare', role: 'DMC Co-Head' },
+    { name: 'Gaurav', role: 'Technical' },
+  ],
 };

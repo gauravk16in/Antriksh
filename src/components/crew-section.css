@@ -1,0 +1,33 @@
+.crew-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(18px, 2.5vw, 38px);
+  max-width: 640px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crew-section li {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 14px 0;
+  border-top: 1px solid var(--landing-line);
+  overflow-wrap: anywhere;
+}
+
+.crew-section strong {
+  font-size: clamp(1.05rem, 1.65vw, 1.4rem);
+  line-height: 1.25;
+}
+
+.crew-section span {
+  color: var(--club-page-muted);
+  font-size: .92rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  .crew-section { grid-template-columns: minmax(0, 1fr); }
+}

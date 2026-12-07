@@ -1,0 +1,302 @@
+.hackathon-trigger { text-transform: uppercase; }
+
+.hackathon-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #09152d;
+}
+
+.hackathon-scene {
+  --hackathon-art: url('/assets/hackathon-space.webp');
+  --hackathon-accent: #83e9fb;
+  --hackathon-line: rgb(131 233 251 / 82%);
+  --hackathon-panel: rgb(15 27 49 / 93%);
+  --hackathon-bevel: polygon(14px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 14px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template:
+    "back" auto
+    "content" 1fr
+    "tabs" auto / minmax(0, 1fr);
+  gap: clamp(16px, 3vh, 30px);
+  min-height: 100%;
+  padding: clamp(16px, 3.2vh, 40px) clamp(16px, 3vw, 56px);
+}
+
+.hackathon-scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 100dvh;
+  pointer-events: none;
+  background: var(--hackathon-art) right top / cover no-repeat;
+}
+
+.hackathon-back {
+  grid-area: back;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--landing-white);
+  font-size: clamp(.9rem, 1.35vw, 1.2rem);
+  font-weight: 700;
+}
+
+.hackathon-back:hover { color: var(--hackathon-accent); }
+
+.hackathon-layout {
+  grid-area: content;
+  display: grid;
+  grid-template:
+    "challenge center facts" auto /
+    minmax(0, 1fr) minmax(0, 1.22fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(16px, 2.6vw, 46px);
+  width: min(100%, 1540px);
+  margin-inline: auto;
+  padding-inline: clamp(0px, 2.4vw, 44px);
+}
+
+.hackathon-center {
+  grid-area: center;
+  display: grid;
+  justify-items: center;
+  gap: clamp(12px, 2.6vh, 26px);
+  margin-top: clamp(28px, 13vh, 136px);
+  min-width: 0;
+  text-align: center;
+}
+
+.hackathon-center h2 {
+  max-width: 10ch;
+  margin: 0;
+  color: var(--landing-white);
+  font-size: clamp(2.7rem, 4.3vw, 5.25rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: .98;
+  text-wrap: balance;
+}
+
+.hackathon-astronaut {
+  display: block;
+  width: min(112%, 560px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 22px rgb(1 7 20 / 44%));
+}
+
+.hackathon-dialog[open] .hackathon-astronaut {
+  animation: hackathon-drift 9s ease-in-out infinite alternate;
+}
+
+@keyframes hackathon-drift {
+  from { transform: translateY(4px) rotate(-4deg); }
+  to { transform: translateY(-8px) rotate(4deg); }
+}
+
+.hackathon-panel { min-width: 0; }
+.hackathon-challenge { grid-area: challenge; margin-top: clamp(12px, 2.2vh, 30px); }
+.hackathon-facts { grid-area: facts; margin-top: clamp(90px, 28vh, 280px); }
+
+.hackathon-panel h3,
+.hackathon-panel-content,
+.hackathon-tabs {
+  position: relative;
+  isolation: isolate;
+}
+
+:is(.hackathon-panel h3, .hackathon-panel-content, .hackathon-tabs)::before,
+:is(.hackathon-panel h3, .hackathon-panel-content, .hackathon-tabs)::after {
+  content: "";
+  position: absolute;
+  clip-path: var(--hackathon-bevel);
+  pointer-events: none;
+}
+
+:is(.hackathon-panel h3, .hackathon-panel-content, .hackathon-tabs)::before {
+  z-index: -2;
+  inset: 0;
+  background: var(--hackathon-line);
+}
+
+:is(.hackathon-panel h3, .hackathon-panel-content, .hackathon-tabs)::after {
+  z-index: -1;
+  inset: 1px;
+  background: var(--hackathon-panel);
+}
+
+.hackathon-panel h3 {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 5px;
+  padding: 8px clamp(18px, 2vw, 28px);
+  color: var(--landing-white);
+  font-size: clamp(1.05rem, 2vw, 1.6rem);
+  line-height: 1.25;
+}
+
+.hackathon-challenge h3 { margin-inline-start: auto; }
+
+.hackathon-panel-content {
+  padding: clamp(18px, 2.5vw, 38px);
+  color: var(--landing-white);
+}
+
+.hackathon-theme {
+  margin: 0 0 .65em;
+  font-size: clamp(1.25rem, 2.4vw, 2.05rem);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  font-weight: 750;
+}
+
+.hackathon-message {
+  margin: 0;
+  font-size: clamp(1rem, 1.85vw, 1.55rem);
+  line-height: 1.4;
+}
+
+.hackathon-message-copy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hackathon-untyped-text { visibility: hidden; }
+
+.hackathon-typed-text::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: .95em;
+  margin-inline-start: .12em;
+  margin-inline-end: calc(-2px - .12em);
+  vertical-align: -.1em;
+  background: var(--hackathon-accent);
+}
+
+.hackathon-facts dl { margin: 0; }
+
+.hackathon-facts dl div {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr);
+  gap: 10px;
+  padding: 10px 0;
+  font-size: clamp(.875rem, 1.5vw, 1.25rem);
+  line-height: 1.35;
+}
+
+.hackathon-facts dl div + div { border-top: 1px solid var(--event-line); }
+.hackathon-facts dt { color: var(--hackathon-accent); font-weight: 700; }
+.hackathon-facts dd { margin: 0; }
+
+.hackathon-registration {
+  margin: 12px 0 0;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.hackathon-tabs {
+  grid-area: tabs;
+  justify-self: center;
+  display: flex;
+  align-items: stretch;
+  width: min(100%, 650px);
+  padding: 6px 13px;
+}
+
+.hackathon-tabs button {
+  flex: 1;
+  min-height: 46px;
+  padding: 6px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--landing-white);
+  font-size: clamp(.8rem, 1.3vw, 1.15rem);
+}
+
+.hackathon-tabs button:hover { color: var(--hackathon-accent); }
+
+.hackathon-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--hackathon-accent);
+  font-weight: 700;
+}
+
+@media (max-width: 899px) {
+  .hackathon-scene {
+    grid-template:
+      "back" auto
+      "tabs" auto
+      "content" 1fr / minmax(0, 1fr);
+  }
+
+  .hackathon-scene::before {
+    inset: 0 0 auto auto;
+    width: min(48%, 230px);
+    height: 190px;
+    background-size: 740px auto;
+    mask-image: radial-gradient(ellipse at 60% 30%, black 38%, transparent 73%);
+  }
+
+  .hackathon-scene::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: min(68dvh, 570px);
+    pointer-events: none;
+    background: var(--hackathon-art) left bottom / 850px auto no-repeat;
+    mask-image: linear-gradient(transparent 43%, black 73%, transparent);
+  }
+
+  .hackathon-layout {
+    grid-template:
+      "center"
+      "challenge"
+      "facts" / minmax(0, 1fr);
+    padding-inline: 0;
+    max-width: 620px;
+  }
+
+  .hackathon-center,
+  .hackathon-challenge,
+  .hackathon-facts { margin-top: 0; }
+
+  .hackathon-center h2 { max-width: 18ch; }
+  .hackathon-astronaut { width: min(84%, 360px); }
+  .hackathon-panel h3 { margin-inline-start: 0; }
+  .hackathon-facts dl div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hackathon-dialog[open] .hackathon-astronaut { animation: none; }
+  .hackathon-message-animation { display: none; }
+  .hackathon-message-copy {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}

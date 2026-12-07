@@ -10,7 +10,7 @@ const { api, close } = createRegistrationApi();
 app.disable('x-powered-by');
 app.use('/api/events', api);
 app.use(express.static(dist));
-app.get(['/', '/about', '/events'], (_req, res) => res.sendFile(index));
+app.get(['/', '/about', '/events', '/team'], (_req, res) => res.sendFile(index));
 
 const port = Number(process.env.PORT || 5173);
 const server = app.listen(port, () => console.log(`Antariksh is listening on port ${port}.`));
