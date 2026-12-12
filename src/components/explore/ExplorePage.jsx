@@ -1,22 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
-import { about, landing } from '../../data/db.js';
+import { about, events, landing, team } from '../../data/db.js';
 import AsteroidField from './AsteroidField.jsx';
 import './explore.css';
 
-// ===== EDIT HERE =====
-// Put your Google Form (or other registration) link here
-const REGISTRATION_LINK = 'https://forms.gle/your-registration-link';
+const event = events[0];
+const registrationUrl = event.registration?.url;
 
 const HACKATHON = {
-  status: 'Registrations opening soon',
-  title: 'Antariksh Technical Hackathon',
+  status: registrationUrl ? 'Registrations open' : 'Registrations opening soon',
+  title: event.title,
   tagline: 'Software in Space and Astronomy. Open innovation across engineering disciplines.',
   facts: [
     ['Format', 'Open innovation'],
     ['Theme', 'Space and astronomy'],
     ['Duration', '2 to 4 hours'],
-    ['Category', 'Software-driven'],
-    ['Date', 'To be announced']
+    ['Team size', event.teamSize],
+    ['Date', event.date || 'To be announced'],
+    ['Venue', event.location || 'To be announced']
   ],
   steps: ['2 to 4 members per team', 'Build for 2 to 4 hours', 'Open to all branches', 'Venue to be announced'],
   domains: ['MATLAB simulations', 'CAD design', 'Python and C++', 'AI and machine learning', 'APIs and integration', 'Space and astronomy data'],
@@ -28,18 +28,14 @@ const HACKATHON = {
   motto: 'Think Beyond Boundaries. Innovate for Space. Build for the Future.'
 };
 const OTHER_EVENTS = [{ title: 'Space Quiz', text: 'Details will be announced soon.' }];
-const CREW = [
-  { name: 'Venkatnaga Shreyas P. H', role: 'Founder & President', photo: '' },
-  { name: 'Yuktha K Rajamanya', role: 'Vice-President', photo: '' }
-];
+const CREW = team.members;
 // Put photos in public/assets and set src, for example src: '/assets/inauguration.jpg'
 const GALLERY = [
   { caption: 'Inauguration', src: '' }, { caption: 'Photo 2', src: '' },
   { caption: 'Photo 3', src: '' }, { caption: 'Photo 4', src: '' }
 ];
-// =====================
 
-const hide = event => { event.currentTarget.style.display = 'none'; };
+const hide = e => { e.currentTarget.style.display = 'none'; };
 const initials = name => name.split(' ').map(word => word[0]).slice(0, 2).join('');
 
 export default function ExplorePage({ embedded = false }) {
@@ -65,12 +61,12 @@ export default function ExplorePage({ embedded = false }) {
 
       <header className="xp-header">
         <a className="xp-brand" href="/" aria-label="Back to the home page">
-          <img src={landing.collegeLogo} alt="" onError={hide} />
+          <img src={landing.instituteLogo} alt="" onError={hide} />
           <b>RNS</b>
           <span>Institute of<br />Technology</span>
         </a>
         <div className="xp-right">
-                    <nav className="xp-nav" aria-label="Sections">
+          <nav className="xp-nav" aria-label="Sections">
             <a href={embedded ? '#' : '/'}>Home</a>
             <a href="#events">Events</a>
             <a href="#gallery">Gallery</a>
@@ -93,9 +89,11 @@ export default function ExplorePage({ embedded = false }) {
               <dl className="xp-facts">
                 {HACKATHON.facts.map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}
               </dl>
-              <a className="xp-btn" href={REGISTRATION_LINK} target="_blank" rel="noopener noreferrer">Register now</a>
+              {registrationUrl
+                ? <a className="xp-btn" href={registrationUrl} target="_blank" rel="noopener noreferrer">Register now</a>
+                : <p className="xp-lead">Team registration link coming soon</p>}
             </div>
-                        <ol className="xp-steps">
+            <ol className="xp-steps">
               {HACKATHON.steps.map(step => <li key={step}>{step}</li>)}
             </ol>
             <div className="xp-extra">
@@ -111,8 +109,8 @@ export default function ExplorePage({ embedded = false }) {
             </div>
           </article>
           <div className="xp-grid xp-more">
-            {OTHER_EVENTS.map(event => (
-              <article className="xp-tile" key={event.title}><h3>{event.title}</h3><p>{event.text}</p></article>
+            {OTHER_EVENTS.map(item => (
+              <article className="xp-tile" key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>
             ))}
           </div>
         </section>
@@ -149,9 +147,7 @@ export default function ExplorePage({ embedded = false }) {
         <section className="xp-section" id="about">
           <p className="xp-kicker">Who we are</p>
           <h2>About</h2>
-          <p className="xp-about">
-            Antariksh is the Astronomy and Space Science Club of {landing.institute}. {about.inauguration.paragraphs[0].text}
-          </p>
+          <p className="xp-about">{about.description}</p>
           <a className="xp-link" href="/about">Read more about us</a>
         </section>
       </Body>

@@ -97,7 +97,7 @@
 /* when it follows the scroll video, fade in from the video's closing blue */
 .xp--embedded {
   background:
-    linear-gradient(180deg, #091a3a 0, rgb(9 26 58 / 0%) 380px),
+       linear-gradient(180deg, var(--site-deep-blue, #091a3a) 0, transparent 380px),
     radial-gradient(60% 40% at 12% 0%, rgb(139 92 255 / 28%), transparent),
     radial-gradient(50% 40% at 92% 8%, rgb(34 211 238 / 18%), transparent),
     #070b12;
